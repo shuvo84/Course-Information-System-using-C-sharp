@@ -1,0 +1,107 @@
+  *****************************LOGIN BUTTON*************************************
+
+
+
+
+
+int i = 0;
+            try
+            {
+                MySqlConnection con = new MySqlConnection("datasource= localhost; port = 3306; database= semester_info ; username= root; password= ");
+                con.Open();
+                MySqlCommand cmd = con.CreateCommand();
+                cmd.CommandType = CommandType.Text;
+                cmd.CommandText = "select * from register_table where username='" + textBox1.Text + "' and password = '" + textBox2.Text + "'";
+
+                cmd.ExecuteNonQuery();
+                DataTable dt = new DataTable();
+                MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+                da.Fill(dt);
+                i = Convert.ToInt32(dt.Rows.Count.ToString());
+
+                if (i == 0)
+                {
+                    MessageBox.Show("Invalid username or password");
+                }
+                else
+                {
+                    utype = dt.Rows[0][7].ToString();
+                    if(utype == "A")
+                    {
+                        global.username = dt.Rows[0]["username"].ToString();
+                        this.Hide();
+                        Admin a = new Admin();
+                        a.Show();
+                       
+                    }
+                    else
+                    {
+                        global.username = dt.Rows[0]["username"].ToString();
+                        this.Hide();
+                        Home frm2 = new Home();
+                        frm2.Show();
+                    }
+                    
+                    
+                }
+                con.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+ 
+
+*************************************************************************************************
+
+**************************************Register Button********************************************
+  if (string.IsNullOrEmpty(textBox2.Text) == true)
+            {
+                MessageBox.Show("Fullname cannot be Blank!");
+            }
+
+
+            else if (string.IsNullOrEmpty(textBox3.Text) == true)
+            {
+                MessageBox.Show("Username cannot be Blank!");
+            }
+
+            else if (string.IsNullOrEmpty(textBox4.Text) == true)
+            {
+                MessageBox.Show("Password cannot be Blank!");
+            }
+
+            else if (textBox4.Text != textBox5.Text)
+            {
+                MessageBox.Show("Password didn't match!");
+            }
+
+            else if (string.IsNullOrEmpty(textBox7.Text) == true)
+            {
+                MessageBox.Show("Email is requried!");
+            }
+
+            else if (string.IsNullOrEmpty(textBox6.Text) == true)
+            {
+                MessageBox.Show("Phone Number is requried!");
+            }
+
+            else
+            {
+                try
+                {
+
+
+                    MySqlConnection con = new MySqlConnection("datasource= localhost; port = 3306; database= semester_info ; username= root; password= ");
+                    con.Open();
+                    string insertQuery = "insert into register_table (`type`, `uni_id`, `fullname`, `username`, `password`, `email`, `Phone_no`) values('" + comboBox1.SelectedItem.ToString()+ "', '" + textBox1.Text + "', '" + textBox2.Text + "','" + textBox3.Text + "', '" + textBox4.Text + "', '" + textBox7.Text + "', '" + textBox6.Text + "');";
+                    MySqlCommand mycom = new MySqlCommand(insertQuery, con);
+                    mycom.ExecuteNonQuery();
+                    MessageBox.Show("Data Saved and SignUp Complete!!");
+                    con.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+*************************************************************************************************
